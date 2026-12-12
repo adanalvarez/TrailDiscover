@@ -47,6 +47,10 @@
         {
             "description": "The Blue Agent POV: Investigating Multi-Platform Data Exfiltration Across AWS and GitHub",
             "link": "https://www.wiz.io/blog/blue-agent-data-exfiltration-investigation"
+        },
+        {
+            "description": "56 AWS API calls in 141 milliseconds: Inside an AI-run intrusion",
+            "link": "https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-cloudtrail-intrusion"
         }
     ],
     "researchLinks": [
@@ -64,7 +68,12 @@
         }
     ],
     "securityImplications": "Attackers might use SendCommand to execute malicious commands on managed instances.",
-    "alerting": [],
+    "alerting": [
+        {
+            "type": "elastic",
+            "value": "https://github.com/elastic/detection-rules/blob/main/rules/integrations/aws/execution_ssm_sendcommand_by_rare_user.toml"
+        }
+    ],
     "simulation": [
         {
             "type": "commandLine",

@@ -41,12 +41,20 @@
         {
             "description": "Trusted by Default: Qubole Cross-Account Access Abused in the Wild",
             "link": "https://www.wiz.io/blog/qubole-cross-account-access-abused-in-the-wild"
+        },
+        {
+            "description": "Antifox Agentic Pentesting Platform Used to Steal AWS Credentials and Move Laterally in Compromised Environments",
+            "link": "https://github.com/rtkwlf/wolf-tools/tree/main/pack_alerts/202611-antifox-alibaba-hosted-platforms-facilitate-web-cloud-intrusions"
         }
     ],
     "researchLinks": [
         {
             "description": "AWS - IAM Enum",
             "link": "https://cloud.hacktricks.xyz/pentesting-cloud/aws-security/aws-services/aws-iam-enum"
+        },
+        {
+            "description": "AntiFox AI Attacks on AWS: How to Check CloudTrail and IIS",
+            "link": "https://www.prophetsecurity.ai/blog/antifox-ai-attacks"
         }
     ],
     "securityImplications": "Attackers might use ListRoles to identify potential targets for privilege escalation attacks in AWS.",

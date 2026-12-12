@@ -22,8 +22,13 @@
             "reason": "If an attacker has compromised a web application, they can use the AssumeRoleWithWebIdentity API to escalate privileges or maintain persistence by obtaining temporary credentials."
         }
     ],
-    "usedInWild": false,
-    "incidents": [],
+    "usedInWild": true,
+    "incidents": [
+        {
+            "description": "SILENT CLAIMANT: Tracing a Threat Actor Suspected of Using ARTEX to Exfiltrate Data in AWS",
+            "link": "https://www.exaforce.com/blogs/silent-claimant-artex-aws-data-exfiltration"
+        }
+    ],
     "researchLinks": [
         {
             "description": "From GitHub To Account Takeover: Misconfigured Actions Place GCP & AWS Accounts At Risk",

@@ -1,0 +1,31 @@
+{
+    "eventName": "GetEventSelectors",
+    "eventSource": "cloudtrail.amazonaws.com",
+    "awsService": "CloudTrail",
+    "description": "Describes the settings for the event selectors that you configured for your trail.",
+    "mitreAttackTactics": [
+        "TA0007 - Discovery"
+    ],
+    "mitreAttackTechniques": [
+        "T1526 - Cloud Service Discovery"
+    ],
+    "mitreAttackSubTechniques": [],
+    "unverifiedMitreAttackTechniques": [],
+    "usedInWild": true,
+    "incidents": [
+        {
+            "description": "SILENT CLAIMANT: Tracing a Threat Actor Suspected of Using ARTEX to Exfiltrate Data in AWS",
+            "link": "https://www.exaforce.com/blogs/silent-claimant-artex-aws-data-exfiltration"
+        }
+    ],
+    "researchLinks": [],
+    "securityImplications": "Attackers might use GetEventSelectors to check whether a trail records data events such as S3 object access or Lambda invocations, learning which of their actions will be logged.",
+    "alerting": [],
+    "simulation": [
+        {
+            "type": "commandLine",
+            "value": "aws cloudtrail get-event-selectors --trail-name TrailDiscover"
+        }
+    ],
+    "permissions": "https://aws.permissions.cloud/iam/cloudtrail#cloudtrail-GetEventSelectors"
+}

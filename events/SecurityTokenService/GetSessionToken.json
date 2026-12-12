@@ -25,6 +25,14 @@
         {
             "description": "New tactics and techniques for proactive threat detection",
             "link": "https://reinforce.awsevents.com/content/dam/reinforce/2024/slides/TDR432_New-tactics-and-techniques-for-proactive-threat-detection.pdf"
+        },
+        {
+            "description": "56 AWS API calls in 141 milliseconds: Inside an AI-run intrusion",
+            "link": "https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-cloudtrail-intrusion"
+        },
+        {
+            "description": "SILENT CLAIMANT: Tracing a Threat Actor Suspected of Using ARTEX to Exfiltrate Data in AWS",
+            "link": "https://www.exaforce.com/blogs/silent-claimant-artex-aws-data-exfiltration"
         }
     ],
     "researchLinks": [
@@ -42,6 +50,10 @@
         {
             "type": "sigma",
             "value": "https://github.com/SigmaHQ/sigma/blob/master/rules/cloud/aws/cloudtrail/aws_sts_getsessiontoken_misuse.yml"
+        },
+        {
+            "type": "elastic",
+            "value": "https://github.com/elastic/detection-rules/blob/main/rules_building_block/privilege_escalation_sts_getsessiontoken_abuse.toml"
         }
     ],
     "simulation": [

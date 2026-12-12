@@ -45,6 +45,10 @@
         {
             "description": "Trusted by Default: Qubole Cross-Account Access Abused in the Wild",
             "link": "https://www.wiz.io/blog/qubole-cross-account-access-abused-in-the-wild"
+        },
+        {
+            "description": "SILENT CLAIMANT: Tracing a Threat Actor Suspected of Using ARTEX to Exfiltrate Data in AWS",
+            "link": "https://www.exaforce.com/blogs/silent-claimant-artex-aws-data-exfiltration"
         }
     ],
     "researchLinks": [

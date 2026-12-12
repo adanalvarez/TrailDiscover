@@ -1,6 +1,6 @@
 {
  "attackVersion": "18.1",
- "dataVersion": "15143b8c1385",
+ "dataVersion": "a4df4b4cbb6d",
  "tactics": [
   {
    "id": "TA0043",
@@ -1051,6 +1051,7 @@
     "IAM-ListGroupsForUser",
     "IAM-ListInstanceProfiles",
     "IAM-ListOpenIDConnectProviders",
+    "IAM-ListPolicies",
     "IAM-ListRolePolicies",
     "IAM-ListRoles",
     "IAM-ListSAMLProviders",
@@ -1085,6 +1086,7 @@
     "IAM-ListGroups",
     "IAM-ListGroupsForUser",
     "IAM-ListInstanceProfiles",
+    "IAM-ListPolicies",
     "IAM-ListUsers",
     "SES-GetAccount",
     "SSO-ListAccountRoles",
@@ -1099,6 +1101,8 @@
     "AppSync-GetIntrospectionSchema",
     "Bedrock-Converse",
     "Billing-GetCredits",
+    "CloudTrail-DescribeTrails",
+    "CloudTrail-GetEventSelectors",
     "CloudWatch-DescribeAlarms",
     "CloudWatch-DescribeAlarmsForMetric",
     "CostExplorer-GetCostAndUsage",
@@ -1262,6 +1266,7 @@
    "technique": "T1619",
    "events": [
     "S3-HeadObject",
+    "S3-ListObjectVersions",
     "S3-ListObjects",
     "S3-ListVaults"
    ]
@@ -1419,6 +1424,7 @@
     "RDS-CreateDBSnapshot",
     "RDS-ModifyDBSnapshotAttribute",
     "RDS-StartExportTask",
+    "S3-CopyObject",
     "S3-JobCreated",
     "S3-PutBucketReplication",
     "S3-PutBucketVersioning",
@@ -1464,6 +1470,7 @@
     "KMS-GenerateDataKey",
     "KMS-GenerateDataKeyWithoutPlaintext",
     "KMS-PutKeyPolicy",
+    "S3-CopyObject",
     "S3-PutBucketEncryption"
    ]
   },
@@ -1549,7 +1556,8 @@
    "technique": "T1565",
    "events": [
     "S3-PutObject",
-    "S3Vectors-PutVectors"
+    "S3Vectors-PutVectors",
+    "SecretsManager-PutSecretValue"
    ]
   },
   {
@@ -1557,7 +1565,8 @@
    "technique": "T1565.001",
    "events": [
     "S3-PutObject",
-    "S3Vectors-PutVectors"
+    "S3Vectors-PutVectors",
+    "SecretsManager-PutSecretValue"
    ]
   }
  ],

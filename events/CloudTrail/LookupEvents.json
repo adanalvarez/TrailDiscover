@@ -45,6 +45,10 @@
         {
             "description": "UNMASKING GUI-VIL: FINANCIALLY MOTIVATED CLOUD THREAT ACTOR",
             "link": "https://permiso.io/blog/s/unmasking-guivil-new-cloud-threat-actor/"
+        },
+        {
+            "description": "SILENT CLAIMANT: Tracing a Threat Actor Suspected of Using ARTEX to Exfiltrate Data in AWS",
+            "link": "https://www.exaforce.com/blogs/silent-claimant-artex-aws-data-exfiltration"
         }
     ],
     "researchLinks": [],

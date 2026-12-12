@@ -105,12 +105,20 @@
         {
             "description": "Trusted by Default: Qubole Cross-Account Access Abused in the Wild",
             "link": "https://www.wiz.io/blog/qubole-cross-account-access-abused-in-the-wild"
+        },
+        {
+            "description": "Antifox Agentic Pentesting Platform Used to Steal AWS Credentials and Move Laterally in Compromised Environments",
+            "link": "https://github.com/rtkwlf/wolf-tools/tree/main/pack_alerts/202611-antifox-alibaba-hosted-platforms-facilitate-web-cloud-intrusions"
         }
     ],
     "researchLinks": [
         {
             "description": "Following attackers\u2019 (Cloud)trail in AWS: Methodology and findings in the wild",
             "link": "https://securitylabs.datadoghq.com/articles/following-attackers-trail-in-aws-methodology-findings-in-the-wild/"
+        },
+        {
+            "description": "AntiFox AI Attacks on AWS: How to Check CloudTrail and IIS",
+            "link": "https://www.prophetsecurity.ai/blog/antifox-ai-attacks"
         }
     ],
     "securityImplications": "Attackers might use ListAllMyBuckets to identify potential targets for data breaches or unauthorized access.",

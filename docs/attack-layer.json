@@ -6,7 +6,7 @@
   "layer": "4.5"
  },
  "domain": "enterprise-attack",
- "description": "ATT&CK techniques that TrailDiscover maps catalogued AWS CloudTrail API calls to. Presence only: it does not show how often attackers use a technique, risk, or detection coverage. Generated from events.json (data version 15143b8c1385), ATT&CK v18.1.",
+ "description": "ATT&CK techniques that TrailDiscover maps catalogued AWS CloudTrail API calls to. Presence only: it does not show how often attackers use a technique, risk, or detection coverage. Generated from events.json (data version a4df4b4cbb6d), ATT&CK v18.1.",
  "sorting": 0,
  "layout": {
   "layout": "side",
@@ -121,7 +121,7 @@
    "techniqueID": "T1199",
    "tactic": "initial-access",
    "color": "#8ECAE6",
-   "comment": "4 catalogued CloudTrail events in TrailDiscover (2 seen in the wild)",
+   "comment": "4 catalogued CloudTrail events in TrailDiscover (3 seen in the wild)",
    "enabled": true,
    "metadata": [
     {
@@ -1101,12 +1101,12 @@
    "techniqueID": "T1087",
    "tactic": "discovery",
    "color": "#8ECAE6",
-   "comment": "29 catalogued CloudTrail events in TrailDiscover (26 seen in the wild)",
+   "comment": "30 catalogued CloudTrail events in TrailDiscover (27 seen in the wild)",
    "enabled": true,
    "metadata": [
     {
      "name": "Events",
-     "value": "CognitoIdentityProvider-GetUser, IAM-GetAccountAuthorizationDetails, IAM-GetLoginProfile, IAM-GetUser, IAM-ListAccessKeys, IAM-ListAccountAliases, IAM-ListAttachedRolePolicies, IAM-ListAttachedUserPolicies, IAM-ListGroups, IAM-ListGroupsForUser, IAM-ListInstanceProfiles, IAM-ListOpenIDConnectProviders, IAM-ListRolePolicies, IAM-ListRoles, IAM-ListSAMLProviders, IAM-ListSSHPublicKeys, IAM-ListServiceSpecificCredentials, IAM-ListSigningCertificates, IAM-ListUserPolicies, IAM-ListUsers, IAM-SimulatePrincipalPolicy, ResourceExplorer-Search, SES-GetAccount, SES-GetAccountSendingEnabled, SES-ListEmailIdentities, SES-ListIdentities, SSO-ListAccountRoles, SSO-ListAccounts, STS-GetCallerIdentity"
+     "value": "CognitoIdentityProvider-GetUser, IAM-GetAccountAuthorizationDetails, IAM-GetLoginProfile, IAM-GetUser, IAM-ListAccessKeys, IAM-ListAccountAliases, IAM-ListAttachedRolePolicies, IAM-ListAttachedUserPolicies, IAM-ListGroups, IAM-ListGroupsForUser, IAM-ListInstanceProfiles, IAM-ListOpenIDConnectProviders, IAM-ListPolicies, IAM-ListRolePolicies, IAM-ListRoles, IAM-ListSAMLProviders, IAM-ListSSHPublicKeys, IAM-ListServiceSpecificCredentials, IAM-ListSigningCertificates, IAM-ListUserPolicies, IAM-ListUsers, IAM-SimulatePrincipalPolicy, ResourceExplorer-Search, SES-GetAccount, SES-GetAccountSendingEnabled, SES-ListEmailIdentities, SES-ListIdentities, SSO-ListAccountRoles, SSO-ListAccounts, STS-GetCallerIdentity"
     }
    ],
    "links": [
@@ -1121,12 +1121,12 @@
    "techniqueID": "T1087.004",
    "tactic": "discovery",
    "color": "#8ECAE6",
-   "comment": "16 catalogued CloudTrail events in TrailDiscover (13 seen in the wild)",
+   "comment": "17 catalogued CloudTrail events in TrailDiscover (14 seen in the wild)",
    "enabled": true,
    "metadata": [
     {
      "name": "Events",
-     "value": "CognitoIdentityProvider-GetUser, IAM-GetAccountAuthorizationDetails, IAM-GetLoginProfile, IAM-GetUser, IAM-ListAccessKeys, IAM-ListAccountAliases, IAM-ListAttachedRolePolicies, IAM-ListAttachedUserPolicies, IAM-ListGroups, IAM-ListGroupsForUser, IAM-ListInstanceProfiles, IAM-ListUsers, SES-GetAccount, SSO-ListAccountRoles, SSO-ListAccounts, STS-GetCallerIdentity"
+     "value": "CognitoIdentityProvider-GetUser, IAM-GetAccountAuthorizationDetails, IAM-GetLoginProfile, IAM-GetUser, IAM-ListAccessKeys, IAM-ListAccountAliases, IAM-ListAttachedRolePolicies, IAM-ListAttachedUserPolicies, IAM-ListGroups, IAM-ListGroupsForUser, IAM-ListInstanceProfiles, IAM-ListPolicies, IAM-ListUsers, SES-GetAccount, SSO-ListAccountRoles, SSO-ListAccounts, STS-GetCallerIdentity"
     }
    ],
    "links": [
@@ -1141,12 +1141,12 @@
    "techniqueID": "T1526",
    "tactic": "discovery",
    "color": "#8ECAE6",
-   "comment": "46 catalogued CloudTrail events in TrailDiscover (39 seen in the wild)",
+   "comment": "48 catalogued CloudTrail events in TrailDiscover (41 seen in the wild)",
    "enabled": true,
    "metadata": [
     {
      "name": "Events",
-     "value": "AppSync-GetIntrospectionSchema, Bedrock-Converse, Billing-GetCredits, CloudWatch-DescribeAlarms, CloudWatch-DescribeAlarmsForMetric, CostExplorer-GetCostAndUsage, CostExplorer-GetCostForecast, ECR-DescribeImages, ECR-DescribeRepositories, ELBv2-DescribeListeners, ELBv2-DescribeLoadBalancers, GuardDuty-GetDetector, GuardDuty-GetFindings, GuardDuty-ListDetectors, GuardDuty-ListFindings, GuardDuty-ListIPSets, Health-DescribeEventAggregates, Health-DescribeEvents, KMS-DescribeKey, KMS-GetKeyPolicy, Lambda-GetFunction20150331v2, Lambda-GetFunctionConfiguration20150331v2, Lambda-ListFunctions20150331, Organizations-DescribeOrganization, Organizations-ListAccounts, Organizations-ListOrganizationalUnitsForParent, S3-GetBucketAccelerateConfiguration, S3-GetBucketAcl, S3-GetBucketLifecycle, S3-GetBucketLocation, S3-GetBucketLogging, S3-GetBucketOwnershipControls, S3-GetBucketPolicy, S3-GetBucketPublicAccessBlock, S3-GetBucketReplication, S3-GetBucketRequestPayment, S3-GetBucketTagging, S3-GetBucketVersioning, S3-GetObjectLockConfiguration, S3-ListBuckets, SES-GetIdentityVerificationAttributes, SSM-DescribeParameters, SSM-GetParameters, ServiceCatalog-ListApplications, events-ListRules, events-ListTargetsByRule"
+     "value": "AppSync-GetIntrospectionSchema, Bedrock-Converse, Billing-GetCredits, CloudTrail-DescribeTrails, CloudTrail-GetEventSelectors, CloudWatch-DescribeAlarms, CloudWatch-DescribeAlarmsForMetric, CostExplorer-GetCostAndUsage, CostExplorer-GetCostForecast, ECR-DescribeImages, ECR-DescribeRepositories, ELBv2-DescribeListeners, ELBv2-DescribeLoadBalancers, GuardDuty-GetDetector, GuardDuty-GetFindings, GuardDuty-ListDetectors, GuardDuty-ListFindings, GuardDuty-ListIPSets, Health-DescribeEventAggregates, Health-DescribeEvents, KMS-DescribeKey, KMS-GetKeyPolicy, Lambda-GetFunction20150331v2, Lambda-GetFunctionConfiguration20150331v2, Lambda-ListFunctions20150331, Organizations-DescribeOrganization, Organizations-ListAccounts, Organizations-ListOrganizationalUnitsForParent, S3-GetBucketAccelerateConfiguration, S3-GetBucketAcl, S3-GetBucketLifecycle, S3-GetBucketLocation, S3-GetBucketLogging, S3-GetBucketOwnershipControls, S3-GetBucketPolicy, S3-GetBucketPublicAccessBlock, S3-GetBucketReplication, S3-GetBucketRequestPayment, S3-GetBucketTagging, S3-GetBucketVersioning, S3-GetObjectLockConfiguration, S3-ListBuckets, SES-GetIdentityVerificationAttributes, SSM-DescribeParameters, SSM-GetParameters, ServiceCatalog-ListApplications, events-ListRules, events-ListTargetsByRule"
     }
    ],
    "links": [
@@ -1181,12 +1181,12 @@
    "techniqueID": "T1619",
    "tactic": "discovery",
    "color": "#8ECAE6",
-   "comment": "3 catalogued CloudTrail events in TrailDiscover (3 seen in the wild)",
+   "comment": "4 catalogued CloudTrail events in TrailDiscover (4 seen in the wild)",
    "enabled": true,
    "metadata": [
     {
      "name": "Events",
-     "value": "S3-HeadObject, S3-ListObjects, S3-ListVaults"
+     "value": "S3-HeadObject, S3-ListObjectVersions, S3-ListObjects, S3-ListVaults"
     }
    ],
    "links": [
@@ -1321,7 +1321,7 @@
    "techniqueID": "T1550",
    "tactic": "lateral-movement",
    "color": "#8ECAE6",
-   "comment": "2 catalogued CloudTrail events in TrailDiscover (1 seen in the wild)",
+   "comment": "2 catalogued CloudTrail events in TrailDiscover (2 seen in the wild)",
    "enabled": true,
    "metadata": [
     {
@@ -1481,12 +1481,12 @@
    "techniqueID": "T1537",
    "tactic": "exfiltration",
    "color": "#8ECAE6",
-   "comment": "18 catalogued CloudTrail events in TrailDiscover (10 seen in the wild)",
+   "comment": "19 catalogued CloudTrail events in TrailDiscover (11 seen in the wild)",
    "enabled": true,
    "metadata": [
     {
      "name": "Events",
-     "value": "EC2-CopyVolumes, EC2-CreateImage, EC2-CreateInstanceExportTask, EC2-CreateSnapshot, EC2-ModifyImageAttribute, EC2-ModifySnapshotAttribute, EC2-SharedSnapshotCopyInitiated, EC2-SharedSnapshotVolumeCreated, RAM-AssociateResourceShare, RDS-CreateDBSecurityGroup, RDS-CreateDBSnapshot, RDS-ModifyDBSnapshotAttribute, RDS-StartExportTask, S3-JobCreated, S3-PutBucketReplication, S3-PutBucketVersioning, TransferFamily-CreateServer, TransferFamily-CreateUser"
+     "value": "EC2-CopyVolumes, EC2-CreateImage, EC2-CreateInstanceExportTask, EC2-CreateSnapshot, EC2-ModifyImageAttribute, EC2-ModifySnapshotAttribute, EC2-SharedSnapshotCopyInitiated, EC2-SharedSnapshotVolumeCreated, RAM-AssociateResourceShare, RDS-CreateDBSecurityGroup, RDS-CreateDBSnapshot, RDS-ModifyDBSnapshotAttribute, RDS-StartExportTask, S3-CopyObject, S3-JobCreated, S3-PutBucketReplication, S3-PutBucketVersioning, TransferFamily-CreateServer, TransferFamily-CreateUser"
     }
    ],
    "links": [
@@ -1541,12 +1541,12 @@
    "techniqueID": "T1486",
    "tactic": "impact",
    "color": "#8ECAE6",
-   "comment": "6 catalogued CloudTrail events in TrailDiscover (2 seen in the wild)",
+   "comment": "7 catalogued CloudTrail events in TrailDiscover (3 seen in the wild)",
    "enabled": true,
    "metadata": [
     {
      "name": "Events",
-     "value": "KMS-CreateKey, KMS-Encrypt, KMS-GenerateDataKey, KMS-GenerateDataKeyWithoutPlaintext, KMS-PutKeyPolicy, S3-PutBucketEncryption"
+     "value": "KMS-CreateKey, KMS-Encrypt, KMS-GenerateDataKey, KMS-GenerateDataKeyWithoutPlaintext, KMS-PutKeyPolicy, S3-CopyObject, S3-PutBucketEncryption"
     }
    ],
    "links": [
@@ -1661,12 +1661,12 @@
    "techniqueID": "T1565",
    "tactic": "impact",
    "color": "#8ECAE6",
-   "comment": "2 catalogued CloudTrail events in TrailDiscover (1 seen in the wild)",
+   "comment": "3 catalogued CloudTrail events in TrailDiscover (2 seen in the wild)",
    "enabled": true,
    "metadata": [
     {
      "name": "Events",
-     "value": "S3-PutObject, S3Vectors-PutVectors"
+     "value": "S3-PutObject, S3Vectors-PutVectors, SecretsManager-PutSecretValue"
     }
    ],
    "links": [
@@ -1681,12 +1681,12 @@
    "techniqueID": "T1565.001",
    "tactic": "impact",
    "color": "#8ECAE6",
-   "comment": "2 catalogued CloudTrail events in TrailDiscover (1 seen in the wild)",
+   "comment": "3 catalogued CloudTrail events in TrailDiscover (2 seen in the wild)",
    "enabled": true,
    "metadata": [
     {
      "name": "Events",
-     "value": "S3-PutObject, S3Vectors-PutVectors"
+     "value": "S3-PutObject, S3Vectors-PutVectors, SecretsManager-PutSecretValue"
     }
    ],
    "links": [

@@ -1229,6 +1229,10 @@
             {
                 "description": "Trusted by Default: Qubole Cross-Account Access Abused in the Wild",
                 "link": "https://www.wiz.io/blog/qubole-cross-account-access-abused-in-the-wild"
+            },
+            {
+                "description": "SILENT CLAIMANT: Tracing a Threat Actor Suspected of Using ARTEX to Exfiltrate Data in AWS",
+                "link": "https://www.exaforce.com/blogs/silent-claimant-artex-aws-data-exfiltration"
             }
         ],
         "researchLinks": [
@@ -1340,8 +1344,13 @@
                 "reason": "If an attacker has compromised a web application, they can use the AssumeRoleWithWebIdentity API to escalate privileges or maintain persistence by obtaining temporary credentials."
             }
         ],
-        "usedInWild": false,
-        "incidents": [],
+        "usedInWild": true,
+        "incidents": [
+            {
+                "description": "SILENT CLAIMANT: Tracing a Threat Actor Suspected of Using ARTEX to Exfiltrate Data in AWS",
+                "link": "https://www.exaforce.com/blogs/silent-claimant-artex-aws-data-exfiltration"
+            }
+        ],
         "researchLinks": [
             {
                 "description": "From GitHub To Account Takeover: Misconfigured Actions Place GCP & AWS Accounts At Risk",
@@ -1504,6 +1513,18 @@
             {
                 "description": "Trusted by Default: Qubole Cross-Account Access Abused in the Wild",
                 "link": "https://www.wiz.io/blog/qubole-cross-account-access-abused-in-the-wild"
+            },
+            {
+                "description": "56 AWS API calls in 141 milliseconds: Inside an AI-run intrusion",
+                "link": "https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-cloudtrail-intrusion"
+            },
+            {
+                "description": "Antifox Agentic Pentesting Platform Used to Steal AWS Credentials and Move Laterally in Compromised Environments",
+                "link": "https://github.com/rtkwlf/wolf-tools/tree/main/pack_alerts/202611-antifox-alibaba-hosted-platforms-facilitate-web-cloud-intrusions"
+            },
+            {
+                "description": "Agentic Intrusions in the Wild: Familiar Tactics at an Unprecedented Speed",
+                "link": "https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/"
             }
         ],
         "researchLinks": [
@@ -1534,10 +1555,23 @@
             {
                 "description": "Beyond valid credentials: How exposed AWS keys are tested for Amazon Bedrock access",
                 "link": "https://securitylabs.datadoghq.com/articles/beyond-valid-credentials-how-exposed-aws-keys-are-tested-for-amazon-bedrock-access/"
+            },
+            {
+                "description": "AntiFox AI Attacks on AWS: How to Check CloudTrail and IIS",
+                "link": "https://www.prophetsecurity.ai/blog/antifox-ai-attacks"
             }
         ],
         "securityImplications": "Attackers might use GetCallerIdentity to know what user or role are they using. This request does not need any permission.",
-        "alerting": [],
+        "alerting": [
+            {
+                "type": "elastic",
+                "value": "https://github.com/elastic/detection-rules/blob/main/rules/integrations/aws/discovery_new_terms_sts_getcalleridentity.toml"
+            },
+            {
+                "type": "elastic",
+                "value": "https://github.com/elastic/detection-rules/blob/main/rules/integrations/aws/discovery_sts_getcalleridentity_bulk_account_enumeration.toml"
+            }
+        ],
         "simulation": [
             {
                 "type": "commandLine",
@@ -1650,6 +1684,14 @@
             {
                 "description": "New tactics and techniques for proactive threat detection",
                 "link": "https://reinforce.awsevents.com/content/dam/reinforce/2024/slides/TDR432_New-tactics-and-techniques-for-proactive-threat-detection.pdf"
+            },
+            {
+                "description": "56 AWS API calls in 141 milliseconds: Inside an AI-run intrusion",
+                "link": "https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-cloudtrail-intrusion"
+            },
+            {
+                "description": "SILENT CLAIMANT: Tracing a Threat Actor Suspected of Using ARTEX to Exfiltrate Data in AWS",
+                "link": "https://www.exaforce.com/blogs/silent-claimant-artex-aws-data-exfiltration"
             }
         ],
         "researchLinks": [
@@ -1667,6 +1709,10 @@
             {
                 "type": "sigma",
                 "value": "https://github.com/SigmaHQ/sigma/blob/master/rules/cloud/aws/cloudtrail/aws_sts_getsessiontoken_misuse.yml"
+            },
+            {
+                "type": "elastic",
+                "value": "https://github.com/elastic/detection-rules/blob/main/rules_building_block/privilege_escalation_sts_getsessiontoken_abuse.toml"
             }
         ],
         "simulation": [
@@ -5651,6 +5697,10 @@
             {
                 "description": "Investigating Suspected DPRK-Linked Crypto Intrusions",
                 "link": "https://ctrlaltintel.com/threat%20research/DPRK-Crypto-Heist/"
+            },
+            {
+                "description": "Antifox Agentic Pentesting Platform Used to Steal AWS Credentials and Move Laterally in Compromised Environments",
+                "link": "https://github.com/rtkwlf/wolf-tools/tree/main/pack_alerts/202611-antifox-alibaba-hosted-platforms-facilitate-web-cloud-intrusions"
             }
         ],
         "researchLinks": [],
@@ -7429,6 +7479,10 @@
             {
                 "description": "Crimson Collective: A New Threat Group Observed Operating in the Cloud",
                 "link": "https://www.rapid7.com/blog/post/tr-crimson-collective-a-new-threat-group-observed-operating-in-the-cloud/"
+            },
+            {
+                "description": "Antifox Agentic Pentesting Platform Used to Steal AWS Credentials and Move Laterally in Compromised Environments",
+                "link": "https://github.com/rtkwlf/wolf-tools/tree/main/pack_alerts/202611-antifox-alibaba-hosted-platforms-facilitate-web-cloud-intrusions"
             }
         ],
         "researchLinks": [],
@@ -7776,6 +7830,39 @@
         "permissions": "https://aws.permissions.cloud/iam/iam#iam-ListOpenIDConnectProviders"
     },
     {
+        "eventName": "ListPolicies",
+        "eventSource": "iam.amazonaws.com",
+        "awsService": "IAM",
+        "description": "Lists all the managed policies that are available in your Amazon Web Services account, including your own customer-defined managed policies and all Amazon Web Services managed policies.",
+        "mitreAttackTactics": [
+            "TA0007 - Discovery"
+        ],
+        "mitreAttackTechniques": [
+            "T1087 - Account Discovery"
+        ],
+        "mitreAttackSubTechniques": [
+            "T1087.004 - Account Discovery: Cloud Account"
+        ],
+        "unverifiedMitreAttackTechniques": [],
+        "usedInWild": true,
+        "incidents": [
+            {
+                "description": "Antifox Agentic Pentesting Platform Used to Steal AWS Credentials and Move Laterally in Compromised Environments",
+                "link": "https://github.com/rtkwlf/wolf-tools/tree/main/pack_alerts/202611-antifox-alibaba-hosted-platforms-facilitate-web-cloud-intrusions"
+            }
+        ],
+        "researchLinks": [],
+        "securityImplications": "Attackers might use ListPolicies to enumerate the managed policies in an account and spot overly permissive ones they can attach to an identity they control or otherwise abuse for privilege escalation.",
+        "alerting": [],
+        "simulation": [
+            {
+                "type": "commandLine",
+                "value": "aws iam list-policies --scope Local"
+            }
+        ],
+        "permissions": "https://aws.permissions.cloud/iam/iam#iam-ListPolicies"
+    },
+    {
         "eventName": "ListRolePolicies",
         "eventSource": "iam.amazonaws.com",
         "awsService": "IAM",
@@ -7862,12 +7949,20 @@
             {
                 "description": "Trusted by Default: Qubole Cross-Account Access Abused in the Wild",
                 "link": "https://www.wiz.io/blog/qubole-cross-account-access-abused-in-the-wild"
+            },
+            {
+                "description": "Antifox Agentic Pentesting Platform Used to Steal AWS Credentials and Move Laterally in Compromised Environments",
+                "link": "https://github.com/rtkwlf/wolf-tools/tree/main/pack_alerts/202611-antifox-alibaba-hosted-platforms-facilitate-web-cloud-intrusions"
             }
         ],
         "researchLinks": [
             {
                 "description": "AWS - IAM Enum",
                 "link": "https://cloud.hacktricks.xyz/pentesting-cloud/aws-security/aws-services/aws-iam-enum"
+            },
+            {
+                "description": "AntiFox AI Attacks on AWS: How to Check CloudTrail and IIS",
+                "link": "https://www.prophetsecurity.ai/blog/antifox-ai-attacks"
             }
         ],
         "securityImplications": "Attackers might use ListRoles to identify potential targets for privilege escalation attacks in AWS.",
@@ -8144,12 +8239,20 @@
             {
                 "description": "Tracking TeamPCP: Investigating Post-Compromise Attacks Seen in the Wild",
                 "link": "https://www.wiz.io/blog/tracking-teampcp-investigating-post-compromise-attacks-seen-in-the-wild"
+            },
+            {
+                "description": "Antifox Agentic Pentesting Platform Used to Steal AWS Credentials and Move Laterally in Compromised Environments",
+                "link": "https://github.com/rtkwlf/wolf-tools/tree/main/pack_alerts/202611-antifox-alibaba-hosted-platforms-facilitate-web-cloud-intrusions"
             }
         ],
         "researchLinks": [
             {
                 "description": "Following attackers\u2019 (Cloud)trail in AWS: Methodology and findings in the wild",
                 "link": "https://securitylabs.datadoghq.com/articles/following-attackers-trail-in-aws-methodology-findings-in-the-wild/"
+            },
+            {
+                "description": "AntiFox AI Attacks on AWS: How to Check CloudTrail and IIS",
+                "link": "https://www.prophetsecurity.ai/blog/antifox-ai-attacks"
             }
         ],
         "securityImplications": "Attackers might use ListUsers to enumerate IAM users for further attacks, such as adding keys or creating a login profile for persistence.",
@@ -8885,16 +8988,37 @@
             {
                 "description": "Trusted by Default: Qubole Cross-Account Access Abused in the Wild",
                 "link": "https://www.wiz.io/blog/qubole-cross-account-access-abused-in-the-wild"
+            },
+            {
+                "description": "56 AWS API calls in 141 milliseconds: Inside an AI-run intrusion",
+                "link": "https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-cloudtrail-intrusion"
+            },
+            {
+                "description": "Antifox Agentic Pentesting Platform Used to Steal AWS Credentials and Move Laterally in Compromised Environments",
+                "link": "https://github.com/rtkwlf/wolf-tools/tree/main/pack_alerts/202611-antifox-alibaba-hosted-platforms-facilitate-web-cloud-intrusions"
+            },
+            {
+                "description": "Agentic Intrusions in the Wild: Familiar Tactics at an Unprecedented Speed",
+                "link": "https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/"
             }
         ],
         "researchLinks": [
             {
                 "description": "Detecting AWS Bedrock Abuse: From LLMjacking to the Hidden Attack Vectors",
                 "link": "https://www.abstract.security/blog/detecting-aws-bedrock-abuse-from-llmjacking-to-the-hidden-attack-vectors"
+            },
+            {
+                "description": "AntiFox AI Attacks on AWS: How to Check CloudTrail and IIS",
+                "link": "https://www.prophetsecurity.ai/blog/antifox-ai-attacks"
             }
         ],
         "securityImplications": "Attackers might use GetSecretValue to illicitly access sensitive information stored in the SecretsManager.",
-        "alerting": [],
+        "alerting": [
+            {
+                "type": "elastic",
+                "value": "https://github.com/elastic/detection-rules/blob/main/rules/integrations/aws/credential_access_new_terms_secretsmanager_getsecretvalue.toml"
+            }
+        ],
         "simulation": [
             {
                 "type": "commandLine",
@@ -8990,9 +9114,22 @@
             {
                 "description": "Trusted by Default: Qubole Cross-Account Access Abused in the Wild",
                 "link": "https://www.wiz.io/blog/qubole-cross-account-access-abused-in-the-wild"
+            },
+            {
+                "description": "Antifox Agentic Pentesting Platform Used to Steal AWS Credentials and Move Laterally in Compromised Environments",
+                "link": "https://github.com/rtkwlf/wolf-tools/tree/main/pack_alerts/202611-antifox-alibaba-hosted-platforms-facilitate-web-cloud-intrusions"
+            },
+            {
+                "description": "Agentic Intrusions in the Wild: Familiar Tactics at an Unprecedented Speed",
+                "link": "https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/"
             }
         ],
-        "researchLinks": [],
+        "researchLinks": [
+            {
+                "description": "AntiFox AI Attacks on AWS: How to Check CloudTrail and IIS",
+                "link": "https://www.prophetsecurity.ai/blog/antifox-ai-attacks"
+            }
+        ],
         "securityImplications": "Attackers might use ListSecrets to list all the secrets and potentially access to them later.",
         "alerting": [],
         "simulation": [
@@ -9006,6 +9143,39 @@
             }
         ],
         "permissions": "https://aws.permissions.cloud/iam/secretsmanager#secretsmanager-ListSecrets"
+    },
+    {
+        "eventName": "PutSecretValue",
+        "eventSource": "secretsmanager.amazonaws.com",
+        "awsService": "SecretsManager",
+        "description": "Creates a new version of your secret by creating a new encrypted value and attaching it to the secret. A version can contain a new SecretString value or a new SecretBinary value.",
+        "mitreAttackTactics": [
+            "TA0040 - Impact"
+        ],
+        "mitreAttackTechniques": [
+            "T1565 - Data Manipulation"
+        ],
+        "mitreAttackSubTechniques": [
+            "T1565.001 - Data Manipulation: Stored Data Manipulation"
+        ],
+        "unverifiedMitreAttackTechniques": [],
+        "usedInWild": true,
+        "incidents": [
+            {
+                "description": "Agentic Intrusions in the Wild: Familiar Tactics at an Unprecedented Speed",
+                "link": "https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/"
+            }
+        ],
+        "researchLinks": [],
+        "securityImplications": "Attackers might use PutSecretValue to overwrite a secret with a value they control, breaking the applications that depend on it or pointing them at attacker-controlled credentials and endpoints.",
+        "alerting": [],
+        "simulation": [
+            {
+                "type": "commandLine",
+                "value": "aws secretsmanager put-secret-value --secret-id TrailDiscoverSecret --secret-string TrailDiscover"
+            }
+        ],
+        "permissions": "https://aws.permissions.cloud/iam/secretsmanager#secretsmanager-PutSecretValue"
     },
     {
         "eventName": "CreateServer",
@@ -9900,6 +10070,10 @@
             {
                 "description": "Trusted by Default: Qubole Cross-Account Access Abused in the Wild",
                 "link": "https://www.wiz.io/blog/qubole-cross-account-access-abused-in-the-wild"
+            },
+            {
+                "description": "Antifox Agentic Pentesting Platform Used to Steal AWS Credentials and Move Laterally in Compromised Environments",
+                "link": "https://github.com/rtkwlf/wolf-tools/tree/main/pack_alerts/202611-antifox-alibaba-hosted-platforms-facilitate-web-cloud-intrusions"
             }
         ],
         "researchLinks": [],
@@ -10219,6 +10393,68 @@
         "permissions": "https://aws.permissions.cloud/iam/cloudtrail#cloudtrail-DeleteTrail"
     },
     {
+        "eventName": "DescribeTrails",
+        "eventSource": "cloudtrail.amazonaws.com",
+        "awsService": "CloudTrail",
+        "description": "Retrieves settings for one or more trails associated with the current Region for your account.",
+        "mitreAttackTactics": [
+            "TA0007 - Discovery"
+        ],
+        "mitreAttackTechniques": [
+            "T1526 - Cloud Service Discovery"
+        ],
+        "mitreAttackSubTechniques": [],
+        "unverifiedMitreAttackTechniques": [],
+        "usedInWild": true,
+        "incidents": [
+            {
+                "description": "SILENT CLAIMANT: Tracing a Threat Actor Suspected of Using ARTEX to Exfiltrate Data in AWS",
+                "link": "https://www.exaforce.com/blogs/silent-claimant-artex-aws-data-exfiltration"
+            }
+        ],
+        "researchLinks": [],
+        "securityImplications": "Attackers might use DescribeTrails to learn which trails log the account, where the logs are delivered and whether they are multi-Region, so they can work around or disable logging.",
+        "alerting": [],
+        "simulation": [
+            {
+                "type": "commandLine",
+                "value": "aws cloudtrail describe-trails"
+            }
+        ],
+        "permissions": "https://aws.permissions.cloud/iam/cloudtrail#cloudtrail-DescribeTrails"
+    },
+    {
+        "eventName": "GetEventSelectors",
+        "eventSource": "cloudtrail.amazonaws.com",
+        "awsService": "CloudTrail",
+        "description": "Describes the settings for the event selectors that you configured for your trail.",
+        "mitreAttackTactics": [
+            "TA0007 - Discovery"
+        ],
+        "mitreAttackTechniques": [
+            "T1526 - Cloud Service Discovery"
+        ],
+        "mitreAttackSubTechniques": [],
+        "unverifiedMitreAttackTechniques": [],
+        "usedInWild": true,
+        "incidents": [
+            {
+                "description": "SILENT CLAIMANT: Tracing a Threat Actor Suspected of Using ARTEX to Exfiltrate Data in AWS",
+                "link": "https://www.exaforce.com/blogs/silent-claimant-artex-aws-data-exfiltration"
+            }
+        ],
+        "researchLinks": [],
+        "securityImplications": "Attackers might use GetEventSelectors to check whether a trail records data events such as S3 object access or Lambda invocations, learning which of their actions will be logged.",
+        "alerting": [],
+        "simulation": [
+            {
+                "type": "commandLine",
+                "value": "aws cloudtrail get-event-selectors --trail-name TrailDiscover"
+            }
+        ],
+        "permissions": "https://aws.permissions.cloud/iam/cloudtrail#cloudtrail-GetEventSelectors"
+    },
+    {
         "eventName": "LookupEvents",
         "eventSource": "cloudtrail.amazonaws.com",
         "awsService": "CloudTrail",
@@ -10265,6 +10501,10 @@
             {
                 "description": "UNMASKING GUI-VIL: FINANCIALLY MOTIVATED CLOUD THREAT ACTOR",
                 "link": "https://permiso.io/blog/s/unmasking-guivil-new-cloud-threat-actor/"
+            },
+            {
+                "description": "SILENT CLAIMANT: Tracing a Threat Actor Suspected of Using ARTEX to Exfiltrate Data in AWS",
+                "link": "https://www.exaforce.com/blogs/silent-claimant-artex-aws-data-exfiltration"
             }
         ],
         "researchLinks": [],
@@ -10697,6 +10937,77 @@
         "permissions": "https://aws.permissions.cloud/iam/appsync#appsync-UpdateResolver"
     },
     {
+        "eventName": "CopyObject",
+        "eventSource": "s3.amazonaws.com",
+        "awsService": "S3",
+        "description": "Creates a copy of an object that is already stored in Amazon S3.",
+        "mitreAttackTactics": [
+            "TA0010 - Exfiltration",
+            "TA0040 - Impact"
+        ],
+        "mitreAttackTechniques": [
+            "T1537 - Transfer Data to Cloud Account",
+            "T1486 - Data Encrypted for Impact"
+        ],
+        "mitreAttackSubTechniques": [],
+        "unverifiedMitreAttackTechniques": [],
+        "usedInWild": true,
+        "incidents": [
+            {
+                "description": "Antifox Agentic Pentesting Platform Used to Steal AWS Credentials and Move Laterally in Compromised Environments",
+                "link": "https://github.com/rtkwlf/wolf-tools/tree/main/pack_alerts/202611-antifox-alibaba-hosted-platforms-facilitate-web-cloud-intrusions"
+            }
+        ],
+        "researchLinks": [
+            {
+                "description": "AntiFox AI Attacks on AWS: How to Check CloudTrail and IIS",
+                "link": "https://www.prophetsecurity.ai/blog/antifox-ai-attacks"
+            }
+        ],
+        "securityImplications": "Attackers might use CopyObject to copy objects into a bucket they control, or to re-encrypt objects in place with their own SSE-C or external KMS key and hold the data for ransom; followed by DeleteObject, it removes the originals.",
+        "alerting": [
+            {
+                "type": "elastic",
+                "value": "https://github.com/elastic/detection-rules/blob/main/rules/integrations/aws/impact_s3_excessive_object_encryption_with_sse_c.toml"
+            },
+            {
+                "type": "elastic",
+                "value": "https://github.com/elastic/detection-rules/blob/main/rules/integrations/aws/impact_s3_unusual_object_encryption_with_sse_c.toml"
+            },
+            {
+                "type": "elastic",
+                "value": "https://github.com/elastic/detection-rules/blob/main/rules/integrations/aws/impact_s3_object_encryption_with_external_key.toml"
+            },
+            {
+                "type": "panther",
+                "value": "https://github.com/panther-labs/panther-analysis/blob/develop/rules/aws_cloudtrail_rules/aws_s3_copy_object_with_client_side_encryption.yml"
+            },
+            {
+                "type": "panther",
+                "value": "https://github.com/panther-labs/panther-analysis/blob/develop/rules/aws_cloudtrail_rules/aws_s3_copy_object_cross_account_kms.yml"
+            },
+            {
+                "type": "panther",
+                "value": "https://github.com/panther-labs/panther-analysis/blob/develop/rules/aws_cloudtrail_rules/aws_s3_copy_object_to_external_account_bucket.yml"
+            },
+            {
+                "type": "splunk",
+                "value": "https://research.splunk.com/cloud/884a5f59-eec7-4f4a-948b-dbde18225fdc/"
+            }
+        ],
+        "simulation": [
+            {
+                "type": "commandLine",
+                "value": "aws s3api copy-object --copy-source TrailDiscoverSourceBucket/TrailDiscover.txt --bucket TrailDiscoverDestinationBucket --key TrailDiscover.txt"
+            },
+            {
+                "type": "stratusRedTeam",
+                "value": "https://stratus-red-team.cloud/attack-techniques/AWS/aws.impact.s3-ransomware-client-side-encryption"
+            }
+        ],
+        "permissions": "https://aws.permissions.cloud/iam/s3#s3-PutObject"
+    },
+    {
         "eventName": "DeleteBucket",
         "eventSource": "s3.amazonaws.com",
         "awsService": "S3",
@@ -10873,6 +11184,10 @@
             {
                 "description": "Securing a SaaS Company's AWS Environment After a Breach",
                 "link": "https://badshah.io/case-studies/saas-aws-breach/"
+            },
+            {
+                "description": "Antifox Agentic Pentesting Platform Used to Steal AWS Credentials and Move Laterally in Compromised Environments",
+                "link": "https://github.com/rtkwlf/wolf-tools/tree/main/pack_alerts/202611-antifox-alibaba-hosted-platforms-facilitate-web-cloud-intrusions"
             }
         ],
         "researchLinks": [
@@ -10883,6 +11198,10 @@
             {
                 "description": "Blinding the Watchmen: Abusing Cloud Logging Services for Defense Evasion and Visibility",
                 "link": "https://unit42.paloaltonetworks.com/cloud-logging-defense-evasion/"
+            },
+            {
+                "description": "AntiFox AI Attacks on AWS: How to Check CloudTrail and IIS",
+                "link": "https://www.prophetsecurity.ai/blog/antifox-ai-attacks"
             }
         ],
         "securityImplications": "Attackers might use DeleteObject to erase crucial data from S3 buckets.",
@@ -11514,6 +11833,10 @@
             {
                 "description": "Trusted by Default: Qubole Cross-Account Access Abused in the Wild",
                 "link": "https://www.wiz.io/blog/qubole-cross-account-access-abused-in-the-wild"
+            },
+            {
+                "description": "Antifox Agentic Pentesting Platform Used to Steal AWS Credentials and Move Laterally in Compromised Environments",
+                "link": "https://github.com/rtkwlf/wolf-tools/tree/main/pack_alerts/202611-antifox-alibaba-hosted-platforms-facilitate-web-cloud-intrusions"
             }
         ],
         "researchLinks": [
@@ -11642,6 +11965,10 @@
             {
                 "description": "Trusted by Default: Qubole Cross-Account Access Abused in the Wild",
                 "link": "https://www.wiz.io/blog/qubole-cross-account-access-abused-in-the-wild"
+            },
+            {
+                "description": "Antifox Agentic Pentesting Platform Used to Steal AWS Credentials and Move Laterally in Compromised Environments",
+                "link": "https://github.com/rtkwlf/wolf-tools/tree/main/pack_alerts/202611-antifox-alibaba-hosted-platforms-facilitate-web-cloud-intrusions"
             }
         ],
         "researchLinks": [],
@@ -11818,12 +12145,20 @@
             {
                 "description": "Trusted by Default: Qubole Cross-Account Access Abused in the Wild",
                 "link": "https://www.wiz.io/blog/qubole-cross-account-access-abused-in-the-wild"
+            },
+            {
+                "description": "Antifox Agentic Pentesting Platform Used to Steal AWS Credentials and Move Laterally in Compromised Environments",
+                "link": "https://github.com/rtkwlf/wolf-tools/tree/main/pack_alerts/202611-antifox-alibaba-hosted-platforms-facilitate-web-cloud-intrusions"
             }
         ],
         "researchLinks": [
             {
                 "description": "Following attackers\u2019 (Cloud)trail in AWS: Methodology and findings in the wild",
                 "link": "https://securitylabs.datadoghq.com/articles/following-attackers-trail-in-aws-methodology-findings-in-the-wild/"
+            },
+            {
+                "description": "AntiFox AI Attacks on AWS: How to Check CloudTrail and IIS",
+                "link": "https://www.prophetsecurity.ai/blog/antifox-ai-attacks"
             }
         ],
         "securityImplications": "Attackers might use ListAllMyBuckets to identify potential targets for data breaches or unauthorized access.",
@@ -11844,6 +12179,37 @@
             }
         ],
         "permissions": "N/A"
+    },
+    {
+        "eventName": "ListObjectVersions",
+        "eventSource": "s3.amazonaws.com",
+        "awsService": "S3",
+        "description": "Returns metadata about all versions of the objects in a bucket. You can also use request parameters as selection criteria to return metadata about a subset of all the object versions.",
+        "mitreAttackTactics": [
+            "TA0007 - Discovery"
+        ],
+        "mitreAttackTechniques": [
+            "T1619 - Cloud Storage Object Discovery"
+        ],
+        "mitreAttackSubTechniques": [],
+        "unverifiedMitreAttackTechniques": [],
+        "usedInWild": true,
+        "incidents": [
+            {
+                "description": "Antifox Agentic Pentesting Platform Used to Steal AWS Credentials and Move Laterally in Compromised Environments",
+                "link": "https://github.com/rtkwlf/wolf-tools/tree/main/pack_alerts/202611-antifox-alibaba-hosted-platforms-facilitate-web-cloud-intrusions"
+            }
+        ],
+        "researchLinks": [],
+        "securityImplications": "Attackers might use ListObjectVersions to find earlier versions of objects, including overwritten or deleted data, and to learn which versions they must remove to prevent recovery.",
+        "alerting": [],
+        "simulation": [
+            {
+                "type": "commandLine",
+                "value": "aws s3api list-object-versions --bucket TrailDiscoverBucket"
+            }
+        ],
+        "permissions": "https://aws.permissions.cloud/iam/s3#s3-ListBucketVersions"
     },
     {
         "eventName": "ListObjects",
@@ -11892,6 +12258,10 @@
             {
                 "description": "Trusted by Default: Qubole Cross-Account Access Abused in the Wild",
                 "link": "https://www.wiz.io/blog/qubole-cross-account-access-abused-in-the-wild"
+            },
+            {
+                "description": "Antifox Agentic Pentesting Platform Used to Steal AWS Credentials and Move Laterally in Compromised Environments",
+                "link": "https://github.com/rtkwlf/wolf-tools/tree/main/pack_alerts/202611-antifox-alibaba-hosted-platforms-facilitate-web-cloud-intrusions"
             }
         ],
         "researchLinks": [],
@@ -15843,11 +16213,24 @@
             {
                 "description": "Compromised Cloud Compute Credentials: Case Studies From the Wild",
                 "link": "https://unit42.paloaltonetworks.com/compromised-cloud-compute-credentials/#post-125981-_kdq0vw6banab"
+            },
+            {
+                "description": "56 AWS API calls in 141 milliseconds: Inside an AI-run intrusion",
+                "link": "https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-cloudtrail-intrusion"
             }
         ],
         "researchLinks": [],
         "securityImplications": "Attackers might use DescribeInstanceAttribute to inspect detailed configurations of EC2 instances.",
-        "alerting": [],
+        "alerting": [
+            {
+                "type": "elastic",
+                "value": "https://github.com/elastic/detection-rules/blob/main/rules/integrations/aws/discovery_ec2_userdata_request_for_ec2_instance.toml"
+            },
+            {
+                "type": "elastic",
+                "value": "https://github.com/elastic/detection-rules/blob/main/rules/integrations/aws/discovery_ec2_bulk_user_data_enumeration.toml"
+            }
+        ],
         "simulation": [
             {
                 "type": "commandLine",
@@ -19819,6 +20202,10 @@
             {
                 "description": "Trusted by Default: Qubole Cross-Account Access Abused in the Wild",
                 "link": "https://www.wiz.io/blog/qubole-cross-account-access-abused-in-the-wild"
+            },
+            {
+                "description": "56 AWS API calls in 141 milliseconds: Inside an AI-run intrusion",
+                "link": "https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-cloudtrail-intrusion"
             }
         ],
         "researchLinks": [],
@@ -19991,6 +20378,10 @@
             {
                 "description": "The Blue Agent POV: Investigating Multi-Platform Data Exfiltration Across AWS and GitHub",
                 "link": "https://www.wiz.io/blog/blue-agent-data-exfiltration-investigation"
+            },
+            {
+                "description": "56 AWS API calls in 141 milliseconds: Inside an AI-run intrusion",
+                "link": "https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-cloudtrail-intrusion"
             }
         ],
         "researchLinks": [
@@ -20008,7 +20399,12 @@
             }
         ],
         "securityImplications": "Attackers might use SendCommand to execute malicious commands on managed instances.",
-        "alerting": [],
+        "alerting": [
+            {
+                "type": "elastic",
+                "value": "https://github.com/elastic/detection-rules/blob/main/rules/integrations/aws/execution_ssm_sendcommand_by_rare_user.toml"
+            }
+        ],
         "simulation": [
             {
                 "type": "commandLine",
