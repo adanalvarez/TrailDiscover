@@ -1,0 +1,71 @@
+{
+    "eventName": "CopyObject",
+    "eventSource": "s3.amazonaws.com",
+    "awsService": "S3",
+    "description": "Creates a copy of an object that is already stored in Amazon S3.",
+    "mitreAttackTactics": [
+        "TA0010 - Exfiltration",
+        "TA0040 - Impact"
+    ],
+    "mitreAttackTechniques": [
+        "T1537 - Transfer Data to Cloud Account",
+        "T1486 - Data Encrypted for Impact"
+    ],
+    "mitreAttackSubTechniques": [],
+    "unverifiedMitreAttackTechniques": [],
+    "usedInWild": true,
+    "incidents": [
+        {
+            "description": "Antifox Agentic Pentesting Platform Used to Steal AWS Credentials and Move Laterally in Compromised Environments",
+            "link": "https://github.com/rtkwlf/wolf-tools/tree/main/pack_alerts/202611-antifox-alibaba-hosted-platforms-facilitate-web-cloud-intrusions"
+        }
+    ],
+    "researchLinks": [
+        {
+            "description": "AntiFox AI Attacks on AWS: How to Check CloudTrail and IIS",
+            "link": "https://www.prophetsecurity.ai/blog/antifox-ai-attacks"
+        }
+    ],
+    "securityImplications": "Attackers might use CopyObject to copy objects into a bucket they control, or to re-encrypt objects in place with their own SSE-C or external KMS key and hold the data for ransom; followed by DeleteObject, it removes the originals.",
+    "alerting": [
+        {
+            "type": "elastic",
+            "value": "https://github.com/elastic/detection-rules/blob/main/rules/integrations/aws/impact_s3_excessive_object_encryption_with_sse_c.toml"
+        },
+        {
+            "type": "elastic",
+            "value": "https://github.com/elastic/detection-rules/blob/main/rules/integrations/aws/impact_s3_unusual_object_encryption_with_sse_c.toml"
+        },
+        {
+            "type": "elastic",
+            "value": "https://github.com/elastic/detection-rules/blob/main/rules/integrations/aws/impact_s3_object_encryption_with_external_key.toml"
+        },
+        {
+            "type": "panther",
+            "value": "https://github.com/panther-labs/panther-analysis/blob/develop/rules/aws_cloudtrail_rules/aws_s3_copy_object_with_client_side_encryption.yml"
+        },
+        {
+            "type": "panther",
+            "value": "https://github.com/panther-labs/panther-analysis/blob/develop/rules/aws_cloudtrail_rules/aws_s3_copy_object_cross_account_kms.yml"
+        },
+        {
+            "type": "panther",
+            "value": "https://github.com/panther-labs/panther-analysis/blob/develop/rules/aws_cloudtrail_rules/aws_s3_copy_object_to_external_account_bucket.yml"
+        },
+        {
+            "type": "splunk",
+            "value": "https://research.splunk.com/cloud/884a5f59-eec7-4f4a-948b-dbde18225fdc/"
+        }
+    ],
+    "simulation": [
+        {
+            "type": "commandLine",
+            "value": "aws s3api copy-object --copy-source TrailDiscoverSourceBucket/TrailDiscover.txt --bucket TrailDiscoverDestinationBucket --key TrailDiscover.txt"
+        },
+        {
+            "type": "stratusRedTeam",
+            "value": "https://stratus-red-team.cloud/attack-techniques/AWS/aws.impact.s3-ransomware-client-side-encryption"
+        }
+    ],
+    "permissions": "https://aws.permissions.cloud/iam/s3#s3-PutObject"
+}

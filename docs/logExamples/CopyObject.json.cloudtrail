@@ -1,0 +1,87 @@
+[
+    {
+        "eventVersion": "1.11",
+        "userIdentity": {
+            "type": "AssumedRole",
+            "principalId": "AROA****************:User",
+            "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_AdministratorAccess/TrailDiscover",
+            "accountId": "111111111111",
+            "accessKeyId": "AKIA****************",
+            "sessionContext": {
+                "sessionIssuer": {
+                    "type": "Role",
+                    "principalId": "AROA****************:User",
+                    "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_AdministratorAccess",
+                    "accountId": "111111111111",
+                    "userName": "AWSReservedSSO_AdministratorAccess"
+                },
+                "attributes": {
+                    "creationDate": "2026-12-05T14:07:37Z",
+                    "mfaAuthenticated": "false"
+                }
+            },
+            "onBehalfOf": {
+                "userId": "e18bb5b0-2061-70ca-a319-0f111bfc93ce",
+                "identityStoreArn": "arn:aws:identitystore::111111111111:identitystore/d-9a670c783a",
+                "identityCenterInstanceArn": "arn:aws:sso:::instance/ssoins-66846d02039d7f57"
+            }
+        },
+        "eventTime": "2026-12-05T14:12:24Z",
+        "eventSource": "s3.amazonaws.com",
+        "eventName": "CopyObject",
+        "awsRegion": "us-east-1",
+        "sourceIPAddress": "0.0.0.0",
+        "userAgent": "[aws-cli/2.32.3 md/awscrt#0.28.4 ua/2.1 os/linux#0.0.0.0-microsoft-standard-WSL2 md/arch#x86_64 lang/python#3.13.9 md/pyimpl#CPython m/Z,n,b,E cfg/retry-mode#standard md/installer#exe md/distrib#ubuntu.24 md/prompt#off md/command#s3api.copy-object]",
+        "requestParameters": {
+            "bucketName": "traildiscover-capture-src",
+            "Host": "traildiscover-capture-src.s3.us-east-1.amazonaws.com",
+            "x-amz-copy-source": "traildiscover-capture-src/TrailDiscover.txt",
+            "key": "TrailDiscover-copy.txt"
+        },
+        "responseElements": {
+            "x-amz-server-side-encryption": "AES256"
+        },
+        "additionalEventData": {
+            "SignatureVersion": "SigV4",
+            "CipherSuite": "TLS_AES_128_GCM_SHA256",
+            "objectSize": 29,
+            "bytesTransferredIn": 0,
+            "SSEApplied": "Default_SSE_S3",
+            "startTime": 1796479944921,
+            "AuthenticationMethod": "AuthHeader",
+            "endTime": 1796479944969,
+            "x-amz-id-2": "PhiADfB8BHvCKpToF8gEA1YQ8mgoeaRA4YCu6Xtoq4cCALI8jV60sQEO9DZEQJBAdtCfO3caWU8=",
+            "turnAroundTime": 29,
+            "httpStatusCode": 200,
+            "bytesTransferredOut": 315
+        },
+        "requestID": "6GQA8BMP12J7GFCQ",
+        "eventID": "4a599395-830f-4fa0-919e-0f5d270560ca",
+        "readOnly": false,
+        "resources": [
+            {
+                "accountId": "111111111111",
+                "type": "AWS::S3::Bucket",
+                "ARN": "arn:aws:s3:::traildiscover-capture-src"
+            },
+            {
+                "type": "AWS::S3::Object",
+                "ARN": "arn:aws:s3:::traildiscover-capture-src/TrailDiscover-copy.txt"
+            },
+            {
+                "type": "AWS::S3::Object",
+                "ARN": "arn:aws:s3:::traildiscover-capture-src/TrailDiscover.txt"
+            }
+        ],
+        "eventType": "AwsApiCall",
+        "managementEvent": false,
+        "recipientAccountId": "111111111111",
+        "eventCategory": "Data",
+        "tlsDetails": {
+            "tlsVersion": "TLSv1.3",
+            "cipherSuite": "TLS_AES_128_GCM_SHA256",
+            "clientProvidedHostHeader": "traildiscover-capture-src.s3.us-east-1.amazonaws.com",
+            "keyExchange": "x25519"
+        }
+    }
+]

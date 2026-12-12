@@ -1,0 +1,31 @@
+{
+    "eventName": "ListObjectVersions",
+    "eventSource": "s3.amazonaws.com",
+    "awsService": "S3",
+    "description": "Returns metadata about all versions of the objects in a bucket. You can also use request parameters as selection criteria to return metadata about a subset of all the object versions.",
+    "mitreAttackTactics": [
+        "TA0007 - Discovery"
+    ],
+    "mitreAttackTechniques": [
+        "T1619 - Cloud Storage Object Discovery"
+    ],
+    "mitreAttackSubTechniques": [],
+    "unverifiedMitreAttackTechniques": [],
+    "usedInWild": true,
+    "incidents": [
+        {
+            "description": "Antifox Agentic Pentesting Platform Used to Steal AWS Credentials and Move Laterally in Compromised Environments",
+            "link": "https://github.com/rtkwlf/wolf-tools/tree/main/pack_alerts/202611-antifox-alibaba-hosted-platforms-facilitate-web-cloud-intrusions"
+        }
+    ],
+    "researchLinks": [],
+    "securityImplications": "Attackers might use ListObjectVersions to find earlier versions of objects, including overwritten or deleted data, and to learn which versions they must remove to prevent recovery.",
+    "alerting": [],
+    "simulation": [
+        {
+            "type": "commandLine",
+            "value": "aws s3api list-object-versions --bucket TrailDiscoverBucket"
+        }
+    ],
+    "permissions": "https://aws.permissions.cloud/iam/s3#s3-ListBucketVersions"
+}
