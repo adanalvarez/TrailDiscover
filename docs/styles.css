@@ -939,6 +939,24 @@ kbd,
     margin-left: 14px;
 }
 
+.site-footer__made {
+    margin-top: 10px;
+}
+
+/* Links in this sentence sit inside running text, so drop the footer's link-list spacing. */
+.site-footer__made a + a {
+    margin-left: 0;
+}
+
+.site-footer__heart {
+    color: #C8102E;
+}
+
+.site-footer__flag {
+    vertical-align: -1px;
+    border-radius: 2px;
+}
+
 /* ------------------------------------------------------------------ */
 /* Event drawer                                                        */
 /* ------------------------------------------------------------------ */
